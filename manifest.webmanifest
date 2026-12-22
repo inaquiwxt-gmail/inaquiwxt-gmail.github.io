@@ -1,0 +1,19 @@
+{
+  "name": "inaqui · 小工具导航",
+  "short_name": "小工具箱",
+  "description": "个人自制网页小工具与互动模拟器导航页",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070c1a",
+  "theme_color": "#070c1a",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

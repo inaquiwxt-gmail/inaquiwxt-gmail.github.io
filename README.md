@@ -1,0 +1,14 @@
+# inaquiwxt-gmail.github.io
+
+个人网页小工具与互动模拟器导航主页：https://inaquiwxt-gmail.github.io/
+
+## 收录项目
+
+- **宇宙掷骰子** — [在线打开](https://inaquiwxt-gmail.github.io/quantum-dice/) · [源码](https://github.com/inaquiwxt-gmail/quantum-dice)
+- **北京兴15路公交车模拟驾驶舱** — [在线打开](https://inaquiwxt-gmail.github.io/beijing-bus-xing15/) · [源码](https://github.com/inaquiwxt-gmail/beijing-bus-xing15)
+- **北京小司机 · 亦庄兴15路** — [在线打开](https://inaquiwxt-gmail.github.io/beijing-bus/) · [源码](https://github.com/inaquiwxt-gmail/beijing-bus)
+- **中国主流车型尾灯高仿真模拟器** — [在线打开](https://inaquiwxt-gmail.github.io/car-taillights/) · [源码](https://github.com/inaquiwxt-gmail/car-taillights)
+
+## 绑定自定义域名提示
+
+后续只需将自己的域名（如 `tools.yourdomain.com` 或根域名）通过 `CNAME` 指向 `inaquiwxt-gmail.github.io` 并在本仓库 Settings → Pages 中绑定，本导航页及下方所有子项目路径（`./quantum-dice/` 等）都会自动迁移到你的域名下。

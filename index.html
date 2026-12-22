@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070c1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="小工具箱">
+<meta name="description" content="inaqui 的网页小工具与互动模拟器导航页：宇宙掷骰子、北京兴15路模拟驾驶舱、北京小司机、主流车型尾灯模拟器。">
+<title>inaqui · 小工具导航</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.svg">
+<style>
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+:root {
+  color-scheme: dark;
+  --bg: #070c1a;
+  --ink: #f4f8ff;
+  --muted: #9eb2cf;
+  --soft: #7f95b8;
+  --line: rgba(164, 198, 255, 0.16);
+  --card: rgba(16, 26, 46, 0.86);
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 var(--font);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 680px 420px at 18% 8%, rgba(44, 108, 210, 0.24), transparent 72%),
+    radial-gradient(ellipse 560px 380px at 85% 20%, rgba(28, 168, 160, 0.14), transparent 74%),
+    radial-gradient(ellipse 620px 360px at 50% 100%, rgba(18, 62, 128, 0.22), transparent 76%);
+}
+a { color: inherit; text-decoration: none; }
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+a:focus-visible, button:focus-visible {
+  outline: 2px solid #8ceaff;
+  outline-offset: 3px;
+}
+.wrap {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: calc(28px + env(safe-area-inset-top, 0px)) 20px calc(36px + env(safe-area-inset-bottom, 0px));
+  min-height: 100vh;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+}
+header {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.brand {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(145deg, rgba(126, 232, 255, 0.16), rgba(77, 148, 255, 0.1));
+  border: 1px solid rgba(154, 214, 255, 0.25);
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  margin-right: 13px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+.brand-mark svg { width: 26px; height: 26px; display: block; }
+h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+}
+.subtitle {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+.gh-link {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: center;
+  align-items: center;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: #cfe0f8;
+  background: rgba(190, 214, 255, 0.08);
+  border: 1px solid var(--line);
+  margin-bottom: 10px;
+  transition: background-color 0.18s, border-color 0.18s;
+}
+.gh-link svg { width: 16px; height: 16px; margin-right: 6px; fill: currentColor; }
+.gh-link:hover { background: rgba(132, 216, 255, 0.16); border-color: rgba(140, 234, 255, 0.36); }
+
+.toolbar {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.filters {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin: -4px;
+}
+.filter-btn {
+  margin: 4px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  background: rgba(185, 210, 255, 0.07);
+  border: 1px solid transparent;
+  transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+}
+.filter-btn[aria-pressed="true"] {
+  color: #cff7ff;
+  background: rgba(102, 216, 255, 0.18);
+  border-color: rgba(126, 232, 255, 0.45);
+}
+.filter-btn:hover:not([aria-pressed="true"]) {
+  background: rgba(185, 210, 255, 0.13);
+  color: var(--ink);
+}
+.count-note {
+  font-size: 12.5px;
+  color: var(--soft);
+  margin: 6px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-gap: 16px;
+  gap: 16px;
+  -webkit-flex: 1;
+  flex: 1;
+  align-content: start;
+}
+.card {
+  position: relative;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(28, 43, 74, 0.56), rgba(14, 22, 42, 0.9));
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 14px 32px rgba(2, 7, 20, 0.36);
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 110px;
+  pointer-events: none;
+  opacity: 0.24;
+  transition: opacity 0.2s ease;
+  background: radial-gradient(ellipse 70% 90% at 15% 0%, var(--accent, #7ee8ff), transparent 72%);
+}
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(164, 218, 255, 0.36);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 20px 44px rgba(2, 8, 24, 0.52);
+}
+.card:hover::before { opacity: 0.38; }
+.card[hidden] { display: none; }
+
+.card-main {
+  position: relative;
+  z-index: 1;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  padding: 20px 20px 14px;
+  -webkit-flex: 1;
+  flex: 1;
+}
+.card-top {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: flex-start;
+  align-items: flex-start;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.emblem {
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  background: rgba(8, 15, 34, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+.emblem svg { width: 30px; height: 30px; display: block; }
+.badge {
+  font-size: 11.5px;
+  font-weight: 550;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--accent, #8ceaff);
+  background: rgba(9, 17, 36, 0.64);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  letter-spacing: 0.03em;
+}
+.card h2 {
+  margin: 0 0 7px;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  line-height: 1.32;
+  color: #f7faff;
+}
+.card p {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #b4c6e0;
+  -webkit-flex: 1;
+  flex: 1;
+}
+.tags {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin: -3px;
+}
+.tag {
+  margin: 3px;
+  font-size: 11.5px;
+  color: #9cb4d6;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: rgba(185, 214, 255, 0.08);
+}
+
+.card-foot {
+  position: relative;
+  z-index: 1;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  padding: 12px 20px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(7, 13, 28, 0.36);
+}
+.open-cta {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: center;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent, #8ceaff);
+}
+.open-cta svg {
+  width: 16px;
+  height: 16px;
+  margin-left: 5px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.18s ease;
+}
+.card:hover .open-cta svg { transform: translateX(3px); }
+.repo-cta {
+  font-size: 12px;
+  color: var(--soft);
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: color 0.18s, background-color 0.18s;
+}
+.repo-cta:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+footer {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--soft);
+}
+footer p { margin: 4px 0; }
+footer code {
+  font: 12px ui-monospace, Menlo, monospace;
+  color: #9edfff;
+  background: rgba(126, 232, 255, 0.09);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+@media (max-width: 680px) {
+  .wrap { padding-top: calc(20px + env(safe-area-inset-top, 0px)); }
+  .grid { grid-template-columns: 1fr; }
+  h1 { font-size: 20px; }
+  .card-main { padding: 18px 18px 13px; }
+  .card-foot { padding: 11px 18px 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <rect x="3" y="3" width="11" height="11" rx="3.2" fill="#8ceaff"/>
+          <rect x="18" y="3" width="11" height="11" rx="3.2" fill="#4de3a4"/>
+          <rect x="3" y="18" width="11" height="11" rx="3.2" fill="#ffd166"/>
+          <rect x="18" y="18" width="11" height="11" rx="3.2" fill="#ff6680"/>
+        </svg>
+      </div>
+      <div>
+        <h1>inaqui 的小工具箱</h1>
+        <p class="subtitle">日常决策 · 互动模拟 · 开箱即用的网页小玩具</p>
+      </div>
+    </div>
+    <a class="gh-link" href="https://github.com/inaquiwxt-gmail" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+      <span>GitHub 主页</span>
+    </a>
+  </header>
+
+  <div class="toolbar">
+    <div class="filters" role="group" aria-label="按分类筛选">
+      <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">全部工具</button>
+      <button type="button" class="filter-btn" data-cat="decision" aria-pressed="false">效率决策</button>
+      <button type="button" class="filter-btn" data-cat="sim" aria-pressed="false">互动模拟</button>
+    </div>
+    <span class="count-note" id="countNote">共 4 个在线工具</span>
+  </div>
+
+  <main class="grid" id="toolGrid">
+    <!-- 1. 宇宙掷骰子 -->
+    <article class="card" data-cat="decision" style="--accent:#8ceaff">
+      <a class="card-main" href="./quantum-dice/">
+        <div class="card-top">
+          <div class="emblem" aria-hidden="true">
+            <svg viewBox="0 0 34 34" fill="none">
+              <circle cx="17" cy="17" r="10.5" stroke="#9cf0ff" stroke-width="1.6"/>
+              <ellipse cx="17" cy="17" rx="15.5" ry="5.2" transform="rotate(-33 17 17)" stroke="#7cb6ff" stroke-width="1.6"/>
+              <circle cx="25.5" cy="7.8" r="2.3" fill="#ffdaa3"/>
+              <path fill="#ccf9ff" d="M13 10.5q.3 4.1 4.2 4.3Q13.3 15.1 13 18.8q-.4-3.7-4.1-4 3.8-.4 4.1-4.3"/>
+            </svg>
+          </div>
+          <span class="badge">效率决策</span>
+        </div>
+        <h2>宇宙掷骰子</h2>
+        <p>直连慕尼黑大学 Quantis 量子硬件的无偏随机决策工具。支持自定义多组范围（如 1-4 / 1-5 / 1-5 / 1-20）、单组重掷、不重复抽样与选项清单排序。</p>
+        <div class="tags">
+          <span class="tag">真量子硬件</span>
+          <span class="tag">多维自定义范围</span>
+          <span class="tag">清单 &amp; 单重掷</span>
+        </div>
+      </a>
+      <div class="card-foot">
+        <a class="open-cta" href="./quantum-dice/">
+          <span>打开工具</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="repo-cta" href="https://github.com/inaquiwxt-gmail/quantum-dice" target="_blank" rel="noopener noreferrer">源码 ↗</a>
+      </div>
+    </article>
+
+    <!-- 2. 北京兴15路高保真驾驶舱 -->
+    <article class="card" data-cat="sim" style="--accent:#4de3a4">
+      <a class="card-main" href="./beijing-bus-xing15/">
+        <div class="card-top">
+          <div class="emblem" aria-hidden="true">
+            <svg viewBox="0 0 34 34" fill="none">
+              <rect x="6" y="6" width="22" height="19" rx="4.5" stroke="#5beab0" stroke-width="1.7"/>
+              <path d="M6 15h22M11 25v2.5M23 25v2.5" stroke="#5beab0" stroke-width="1.7" stroke-linecap="round"/>
+              <circle cx="11.5" cy="20" r="1.5" fill="#ffd98c"/>
+              <circle cx="22.5" cy="20" r="1.5" fill="#ffd98c"/>
+              <path d="M12 10.5h10" stroke="#9cf5d2" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="badge">驾驶模拟</span>
+        </div>
+        <h2>北京兴15路模拟驾驶舱</h2>
+        <p>北京兴顺达兴15路（中车电动纯电动客车）高保真驾驶舱。配备亦庄实景、144 条广播级报站音频与车载喇叭滤镜，支持全键盘与 iPad 多点触控。</p>
+        <div class="tags">
+          <span class="tag">144 条报站音频</span>
+          <span class="tag">亦庄实景</span>
+          <span class="tag">iPad mini 2 适配</span>
+        </div>
+      </a>
+      <div class="card-foot">
+        <a class="open-cta" href="./beijing-bus-xing15/">
+          <span>进入驾驶舱</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="repo-cta" href="https://github.com/inaquiwxt-gmail/beijing-bus-xing15" target="_blank" rel="noopener noreferrer">源码 ↗</a>
+      </div>
+    </article>
+
+    <!-- 3. 北京小司机 · 亦庄兴15路 -->
+    <article class="card" data-cat="sim" style="--accent:#ffd166">
+      <a class="card-main" href="./beijing-bus/">
+        <div class="card-top">
+          <div class="emblem" aria-hidden="true">
+            <svg viewBox="0 0 34 34" fill="none">
+              <circle cx="17" cy="17" r="11" stroke="#ffd675" stroke-width="1.8"/>
+              <circle cx="17" cy="17" r="3" stroke="#ffd675" stroke-width="1.6"/>
+              <path d="M6.8 15.5h7.3M19.9 15.5h7.3M17 20v7.8" stroke="#ffe5a3" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="badge">亲子互动</span>
+        </div>
+        <h2>北京小司机 · 亦庄兴15路</h2>
+        <p>为喜欢北京公交的小朋友与家长设计的轻量驾驶室。从宏达中路发车，开关门看后视镜、打转向灯与按键报站，支持触屏、键盘、自由选站与返程。</p>
+        <div class="tags">
+          <span class="tag">亲子上手</span>
+          <span class="tag">自动减速停站</span>
+          <span class="tag">手机 / 平板横屏</span>
+        </div>
+      </a>
+      <div class="card-foot">
+        <a class="open-cta" href="./beijing-bus/">
+          <span>开始发车</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="repo-cta" href="https://github.com/inaquiwxt-gmail/beijing-bus" target="_blank" rel="noopener noreferrer">源码 ↗</a>
+      </div>
+    </article>
+
+    <!-- 4. 中国主流车型尾灯高仿真模拟器 -->
+    <article class="card" data-cat="sim" style="--accent:#ff6b86">
+      <a class="card-main" href="./car-taillights/">
+        <div class="card-top">
+          <div class="emblem" aria-hidden="true">
+            <svg viewBox="0 0 34 34" fill="none">
+              <path d="M5 19c1.2-5 4.2-8.5 12-8.5s10.8 3.5 12 8.5v4.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V19z" stroke="#ff8298" stroke-width="1.6"/>
+              <path d="M7.5 19.5h5.5M21 19.5h5.5" stroke="#ff4d6d" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M13 19.5h8" stroke="#ff99ac" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+            </svg>
+          </div>
+          <span class="badge">灯光模拟</span>
+        </div>
+        <h2>主流车型尾灯高仿真模拟器</h2>
+        <p>高仿真还原卡罗拉、Model Y（经典版与焕新版）、银灰高尔夫 6 等主流车型尾灯造型与转向、刹车、示宽灯光效果，支持多端交互体验。</p>
+        <div class="tags">
+          <span class="tag">Model Y / 卡罗拉 / 高尔夫6</span>
+          <span class="tag">高仿真灯效</span>
+          <span class="tag">iPad mini 2 适配</span>
+        </div>
+      </a>
+      <div class="card-foot">
+        <a class="open-cta" href="./car-taillights/">
+          <span>体验灯效</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="repo-cta" href="https://github.com/inaquiwxt-gmail/car-taillights" target="_blank" rel="noopener noreferrer">源码 ↗</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>提示：可将本页添加到手机 / iPad 主屏幕，一键进入所有小工具。</p>
+    <p>托管于 <code>inaquiwxt-gmail.github.io</code></p>
+  </footer>
+</div>
+<script>
+(function () {
+  var btns = document.querySelectorAll('.filter-btn');
+  var cards = document.querySelectorAll('.card');
+  var note = document.getElementById('countNote');
+  function applyFilter(cat) {
+    var shown = 0;
+    for (var i = 0; i < cards.length; i++) {
+      var match = cat === 'all' || cards[i].getAttribute('data-cat') === cat;
+      cards[i].hidden = !match;
+      if (match) shown++;
+    }
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].setAttribute('aria-pressed', btns[j].getAttribute('data-cat') === cat ? 'true' : 'false');
+    }
+    note.textContent = cat === 'all' ? '共 ' + shown + ' 个在线工具' : '当前分类 ' + shown + ' 个工具';
+  }
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].addEventListener('click', function () {
+      applyFilter(this.getAttribute('data-cat'));
+    });
+  }
+})();
+</script>
+</body>
+</html>
