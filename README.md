@@ -1,13 +1,14 @@
 # inaquiwxt-gmail.github.io
 
-个人网页小工具与互动模拟器导航主页：https://inaquiwxt-gmail.github.io/
+个人网页小工具与互动模拟器导航主页：https://github.inaqui.cn/ （原 `https://inaquiwxt-gmail.github.io/`）
 
 ## 收录项目
 
-- **宇宙掷骰子** — [在线打开](https://inaquiwxt-gmail.github.io/quantum-dice/) · [源码](https://github.com/inaquiwxt-gmail/quantum-dice)
-- **北京兴15路公交车模拟驾驶舱** — [在线打开](https://inaquiwxt-gmail.github.io/beijing-bus-xing15/) · [源码](https://github.com/inaquiwxt-gmail/beijing-bus-xing15)
-- **北京小司机 · 亦庄兴15路** — [在线打开](https://inaquiwxt-gmail.github.io/beijing-bus/) · [源码](https://github.com/inaquiwxt-gmail/beijing-bus)
-- **中国主流车型尾灯高仿真模拟器** — [在线打开](https://inaquiwxt-gmail.github.io/car-taillights/) · [源码](https://github.com/inaquiwxt-gmail/car-taillights)
+- **周期资产监控** — [在线打开](https://github.inaqui.cn/asset-monitor/) · [源码](https://github.com/inaquiwxt-gmail/asset-monitor)
+- **宇宙掷骰子** — [在线打开](https://github.inaqui.cn/quantum-dice/) · [源码](https://github.com/inaquiwxt-gmail/quantum-dice)
+- **北京兴15路公交车模拟驾驶舱** — [在线打开](https://github.inaqui.cn/beijing-bus-xing15/) · [源码](https://github.com/inaquiwxt-gmail/beijing-bus-xing15)
+- **北京小司机 · 亦庄兴15路** — [在线打开](https://github.inaqui.cn/beijing-bus/) · [源码](https://github.com/inaquiwxt-gmail/beijing-bus)
+- **中国主流车型尾灯高仿真模拟器** — [在线打开](https://github.inaqui.cn/car-taillights/) · [源码](https://github.com/inaquiwxt-gmail/car-taillights)
 
 ## 绑定自定义域名提示
 

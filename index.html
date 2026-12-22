@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="小工具箱">
-<meta name="description" content="inaqui 的网页小工具与互动模拟器导航页：宇宙掷骰子、北京兴15路模拟驾驶舱、北京小司机、主流车型尾灯模拟器。">
+<meta name="description" content="inaqui 的网页小工具与互动模拟器导航页：周期资产监控、宇宙掷骰子、北京兴15路模拟驾驶舱、北京小司机、主流车型尾灯模拟器。">
 <title>inaqui · 小工具导航</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
@@ -413,11 +413,42 @@ footer code {
       <button type="button" class="filter-btn" data-cat="decision" aria-pressed="false">效率决策</button>
       <button type="button" class="filter-btn" data-cat="sim" aria-pressed="false">互动模拟</button>
     </div>
-    <span class="count-note" id="countNote">共 4 个在线工具</span>
+    <span class="count-note" id="countNote">共 5 个在线工具</span>
   </div>
 
   <main class="grid" id="toolGrid">
-    <!-- 1. 宇宙掷骰子 -->
+    <!-- 1. 周期资产监控 -->
+    <article class="card" data-cat="decision" style="--accent:#f59e0b">
+      <a class="card-main" href="./asset-monitor/">
+        <div class="card-top">
+          <div class="emblem" aria-hidden="true">
+            <svg viewBox="0 0 34 34" fill="none">
+              <path d="M5.5 25.5h23" stroke="#9eb2cf" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>
+              <path d="M7 21.5l5.5-6 4.5 3.8 6.5-8.8 3.5 2.5" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12.5" cy="15.5" r="2" fill="#f59e0b"/>
+              <circle cx="23.5" cy="10.5" r="2.3" fill="#fde68a" stroke="#f59e0b" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <span class="badge">周期决策</span>
+        </div>
+        <h2>周期资产监控</h2>
+        <p>基于宏观周期框架的自动化监控看板。集成全球宏观阀门（美债10Y/美元/股债性价比）、国家队18只宽基仓位曲线、中美情绪温度计（韭圈儿恐贪/VIX）与双锚加仓信号。</p>
+        <div class="tags">
+          <span class="tag">国家队仓位</span>
+          <span class="tag">VIX &amp; 恐贪温度</span>
+          <span class="tag">云端自动更新</span>
+        </div>
+      </a>
+      <div class="card-foot">
+        <a class="open-cta" href="./asset-monitor/">
+          <span>打开看板</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="repo-cta" href="https://github.com/inaquiwxt-gmail/asset-monitor" target="_blank" rel="noopener noreferrer">源码 ↗</a>
+      </div>
+    </article>
+
+    <!-- 2. 宇宙掷骰子 -->
     <article class="card" data-cat="decision" style="--accent:#8ceaff">
       <a class="card-main" href="./quantum-dice/">
         <div class="card-top">
@@ -448,7 +479,7 @@ footer code {
       </div>
     </article>
 
-    <!-- 2. 北京兴15路高保真驾驶舱 -->
+    <!-- 3. 北京兴15路高保真驾驶舱 -->
     <article class="card" data-cat="sim" style="--accent:#4de3a4">
       <a class="card-main" href="./beijing-bus-xing15/">
         <div class="card-top">
@@ -480,7 +511,7 @@ footer code {
       </div>
     </article>
 
-    <!-- 3. 北京小司机 · 亦庄兴15路 -->
+    <!-- 4. 北京小司机 · 亦庄兴15路 -->
     <article class="card" data-cat="sim" style="--accent:#ffd166">
       <a class="card-main" href="./beijing-bus/">
         <div class="card-top">
@@ -510,7 +541,7 @@ footer code {
       </div>
     </article>
 
-    <!-- 4. 中国主流车型尾灯高仿真模拟器 -->
+    <!-- 5. 中国主流车型尾灯高仿真模拟器 -->
     <article class="card" data-cat="sim" style="--accent:#ff6b86">
       <a class="card-main" href="./car-taillights/">
         <div class="card-top">
