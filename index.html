@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="小工具箱">
-<meta name="description" content="inaqui 的网页小工具与互动模拟器导航页：周期资产监控、宇宙掷骰子、北京兴15路模拟驾驶舱、北京小司机、主流车型尾灯模拟器。">
+<meta name="description" content="inaqui 的网页小工具与互动模拟器导航页：京城量子漫游、周期资产监控、宇宙掷骰子、北京兴15路模拟驾驶舱、北京小司机、主流车型尾灯模拟器。">
 <title>inaqui · 小工具导航</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
@@ -413,10 +413,44 @@ footer code {
       <button type="button" class="filter-btn" data-cat="decision" aria-pressed="false">效率决策</button>
       <button type="button" class="filter-btn" data-cat="sim" aria-pressed="false">互动模拟</button>
     </div>
-    <span class="count-note" id="countNote">共 5 个在线工具</span>
+    <span class="count-note" id="countNote">共 6 个在线工具</span>
   </div>
 
   <main class="grid" id="toolGrid">
+    <!-- 0. 京城量子漫游 -->
+    <article class="card" data-cat="decision" style="--accent:#f26b5b">
+      <a class="card-main" href="./beijing-quantum-weekend/">
+        <div class="card-top">
+          <div class="emblem" aria-hidden="true">
+            <svg viewBox="0 0 34 34" fill="none">
+              <circle cx="17" cy="17" r="11.5" stroke="#3ae3ce" stroke-width="1.3" stroke-dasharray="2.5 2.5" opacity=".75"/>
+              <ellipse cx="17" cy="17" rx="13.2" ry="5.2" transform="rotate(-32 17 17)" stroke="#f26b5b" stroke-width="1.6"/>
+              <ellipse cx="17" cy="17" rx="13.2" ry="5.2" transform="rotate(32 17 17)" stroke="#3ae3ce" stroke-width="1.4" opacity=".85"/>
+              <circle cx="17" cy="17" r="3.4" fill="#f26b5b"/>
+              <circle cx="17" cy="17" r="1.4" fill="#fff3ee"/>
+              <circle cx="27" cy="10.8" r="1.9" fill="#f0be67"/>
+            </svg>
+          </div>
+          <span class="badge">周末探险</span>
+        </div>
+        <h2>京城量子漫游</h2>
+        <p>收录北京 16 区 298 处公园景点与 28 条地铁线 423 座车站，直连 Quantis 真量子硬件坍缩周末目的地并随机搭配到达任务，支持自定义任务与实时量子熵凭证。</p>
+        <div class="tags">
+          <span class="tag">真量子硬件</span>
+          <span class="tag">298 公园景点</span>
+          <span class="tag">423 地铁站</span>
+          <span class="tag">随机任务</span>
+        </div>
+      </a>
+      <div class="card-foot">
+        <a class="open-cta" href="./beijing-quantum-weekend/">
+          <span>开启漫游</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="repo-cta" href="https://github.com/inaquiwxt-gmail/beijing-quantum-weekend" target="_blank" rel="noopener noreferrer">源码 ↗</a>
+      </div>
+    </article>
+
     <!-- 1. 周期资产监控 -->
     <article class="card" data-cat="decision" style="--accent:#f59e0b">
       <a class="card-main" href="./asset-monitor/">

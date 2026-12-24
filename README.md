@@ -4,6 +4,7 @@
 
 ## 收录项目
 
+- **京城量子漫游**（北京 298 处公园景点 & 423 座地铁站真量子随机周末探险） — [在线打开](https://github.inaqui.cn/beijing-quantum-weekend/) · [源码](https://github.com/inaquiwxt-gmail/beijing-quantum-weekend)
 - **周期资产监控**（基于周金涛康波周期理念） — [在线打开](https://github.inaqui.cn/asset-monitor/) · [源码](https://github.com/inaquiwxt-gmail/asset-monitor)
 - **宇宙掷骰子** — [在线打开](https://github.inaqui.cn/quantum-dice/) · [源码](https://github.com/inaquiwxt-gmail/quantum-dice)
 - **北京兴15路公交车模拟驾驶舱** — [在线打开](https://github.inaqui.cn/beijing-bus-xing15/) · [源码](https://github.com/inaquiwxt-gmail/beijing-bus-xing15)
