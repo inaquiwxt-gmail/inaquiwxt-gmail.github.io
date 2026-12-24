@@ -1,6 +1,8 @@
-# inaqui 的生活小工具箱
+# inaqui 的小工具箱
 
-在线打开：https://github.inaqui.cn/ （不用下载，手机和电脑浏览器直接用）
+在线地址：https://github.inaqui.cn/
+
+自己写着玩的 Vibe Coding 小工具合集，把平时冒出来的各种好玩点子顺手做成网页，分享出来一起玩。
 
 ## 生活与决策
 
